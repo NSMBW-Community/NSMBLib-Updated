@@ -3,9 +3,7 @@ import sys
 
 from setuptools import setup, Extension
 
-# 2026-12-06: anything lower than 3.3's limited API version seems to
-# cause segfaults for at least some people on macOS
-extra_compile_args = ['-DPy_LIMITED_API=0x03030000']
+extra_compile_args = ['-DPy_LIMITED_API=0x03020000']
 
 # Workaround for what looks like a weird Python bug?
 if os.name != 'nt':
