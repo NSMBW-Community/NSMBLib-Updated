@@ -280,7 +280,7 @@ static PyObject *nsmblib_compress11LZS(PyObject *self, PyObject *args) {
     }
 
     /* allocate a buffer to start with */
-    bufSize = datalength + 0x100;  // a bit extra to accomodate small inputs that don't compress well
+    bufSize = 8 + datalength + (datalength + 7) / 8;
     buffer = (u8*)PyMem_Malloc(bufSize);
     if (buffer == NULL)
         return PyErr_NoMemory();
